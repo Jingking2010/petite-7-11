@@ -1,7 +1,10 @@
 
 // ===== MORE BRANDS (added 16 Dec 2026; delivery terms not checked yet) =====
 // Compact rows: name|country|region|tier|petite(1/0)
-const MORE=`Soyaconcept|DK|nordic|high|0
+const MORE=`N.O.W. Andrea Rosati Cashmere|IT|south|pre|0
+Karl Lagerfeld|FR|west|pre|0
+Manila Grace|IT|south|pre|0
+Soyaconcept|DK|nordic|high|0
 Abrand|AU|au|high|0
 Lee Jeans|US|us|high|0
 Culture|DK|nordic|high|0
