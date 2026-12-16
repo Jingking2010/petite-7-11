@@ -1,7 +1,31 @@
 
 // ===== MORE BRANDS (added 16 Dec 2026; delivery terms not checked yet) =====
 // Compact rows: name|country|region|tier|petite(1/0)
-const MORE=`Liberty|UK|west|ret|0
+const MORE=`Target|US|us|ret|0
+Walmart|US|us|ret|0
+Amazon Fashion|US|us|ret|0
+Marshalls|US|us|ret|0
+Burlington|US|us|ret|0
+Huishan Zhang|CN|cn|lux|0
+Yuhan Wang|CN|cn|pre|0
+Didu|CN|cn|pre|0
+Comme Moi|CN|cn|pre|0
+Yirantian|CN|cn|pre|0
+Xu Zhi|CN|cn|lux|0
+Mukzin|CN|cn|pre|0
+Masha Ma|CN|cn|pre|0
+Helen Lee|CN|cn|pre|0
+Grace Chen|CN|cn|lux|0
+Jarel Zhang|CN|cn|pre|0
+Calvin Luo|CN|cn|pre|0
+Yehuafan|CN|cn|pre|0
+Vivienne Tam|HK|cn|pre|0
+VIP.com|CN|cn|ret|0
+Tmall Luxury Pavilion|CN|cn|ret|0
+JD.com|CN|cn|ret|0
+Secoo|CN|cn|ret|0
+Xiaohongshu (RED)|CN|cn|ret|0
+Liberty|UK|west|ret|0
 Harvey Nichols|UK|west|ret|0
 Fenwick|UK|west|ret|0
 House of Fraser|UK|west|ret|0

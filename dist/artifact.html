@@ -185,6 +185,7 @@ footer .wrap>*{max-width:62em}
 .fresh b{font-weight:500;color:var(--acc)}
 .cnnote{grid-column:1/-1;font-size:.82rem;line-height:1.5;color:var(--ink);background:var(--t1);padding:12px 14px;margin-bottom:6px}
 .tag.noship{color:var(--acc);border-color:var(--acc)}
+.tag.tier{border-color:var(--teal);color:var(--teal)}.tag.t-lux{border-color:var(--acc);color:var(--acc)}
 </style>
 </head>
 <body>
@@ -220,6 +221,7 @@ footer .wrap>*{max-width:62em}
     <div class="group"><h4 data-t="size"></h4><div class="row" id="sizeFilters"></div></div>
     <div class="group"><h4 data-t="category"></h4><div class="row" id="catFilters"></div></div>
     <div class="group"><h4 data-t="wash"></h4><div class="row" id="washFilters"></div></div>
+    <div class="group"><h4 data-t="qualityH"></h4><div class="row" id="tierFilters"></div></div>
     <div class="group"><h4 data-t="brand"></h4><div class="row" id="brandFilters"></div></div>
     <div class="group"><h4 data-t="region"></h4><div class="row" id="regionFilters"></div></div>
     <div class="group"><h4 data-t="shopCur"></h4><div class="row" id="currencyFilters"></div></div>
@@ -553,7 +555,31 @@ const OTHER={
 
 // ===== MORE BRANDS (added 16 Dec 2026; delivery terms not checked yet) =====
 // Compact rows: name|country|region|tier|petite(1/0)
-const MORE=`Liberty|UK|west|ret|0
+const MORE=`Target|US|us|ret|0
+Walmart|US|us|ret|0
+Amazon Fashion|US|us|ret|0
+Marshalls|US|us|ret|0
+Burlington|US|us|ret|0
+Huishan Zhang|CN|cn|lux|0
+Yuhan Wang|CN|cn|pre|0
+Didu|CN|cn|pre|0
+Comme Moi|CN|cn|pre|0
+Yirantian|CN|cn|pre|0
+Xu Zhi|CN|cn|lux|0
+Mukzin|CN|cn|pre|0
+Masha Ma|CN|cn|pre|0
+Helen Lee|CN|cn|pre|0
+Grace Chen|CN|cn|lux|0
+Jarel Zhang|CN|cn|pre|0
+Calvin Luo|CN|cn|pre|0
+Yehuafan|CN|cn|pre|0
+Vivienne Tam|HK|cn|pre|0
+VIP.com|CN|cn|ret|0
+Tmall Luxury Pavilion|CN|cn|ret|0
+JD.com|CN|cn|ret|0
+Secoo|CN|cn|ret|0
+Xiaohongshu (RED)|CN|cn|ret|0
+Liberty|UK|west|ret|0
 Harvey Nichols|UK|west|ret|0
 Fenwick|UK|west|ret|0
 House of Fraser|UK|west|ret|0
@@ -1327,7 +1353,7 @@ const SYM={CHF:"CHF ",EUR:"€",USD:"$",GBP:"£",CNY:"¥"};
 const COUNTRIES={CH:"CHF",DE:"EUR",AT:"EUR",FR:"EUR",IT:"EUR",FI:"EUR",UK:"GBP",US:"USD",CN:"CNY"};
 const T={
 en:{name:"English",deliverTo:"Deliver to",currency:"Currency",language:"Language",eyebrow:"Curated petite markdowns",lede:"Seventy per cent off or more · under 110 · sizes XXS to S",pieces:"Pieces",brandsStat:"Brands",avgOff:"Avg. off",from:"From",tabDeals:"Deals",tabBrands:"Brand directory",search:"Search coats, silk, black tie…",filters:"Filters",allStyles:"All styles",all:"All",size:"Size",category:"Category",wash:"Wash method",brand:"Brand",region:"Region",shopCur:"Shop currency",sort:"Sort",sDisc:"Biggest discount",sAsc:"Price: low to high",sDesc:"Price: high to low",sBrand:"Brand A–Z",near:"Include near-misses (60–69%)",clear:"Clear all",allPieces:"All pieces",piece:"piece",piecesN:"pieces",empty:"Nothing matches just now — try loosening a filter.",save:"Save",fabric:"Fabric",care:"Care",shopAt:"Shop at",nearTag:"Near-miss",approx:"approx.",charged:"charged as",
-footDeals:"Sizes show the retailer's own labels (PS = petite small; 2P/4P/6P = US petite 2/4/6; UK 4–8 ≈ XXS–S). Material and wash method come from each retailer's listing; \"See label\" means the retailer doesn't state it; \"See product page\" means we read the piece from the shop's size-filtered sale list and haven't copied those details yet. Prices checked 15–16 December 2026; the 70% and under-110 rules apply in the shop's own currency.",
+footDeals:"Sizes show the retailer's own labels (PS = petite small; 2P/4P/6P = US petite 2/4/6; UK 4–8 ≈ XXS–S). Material and wash method come from each retailer's listing; \"See label\" means the retailer doesn't state it; \"See product page\" means we read the piece from the shop's size-filtered sale list and haven't copied those details yet. Prices checked 15–16 December 2026; the 70% and under-110 rules apply in the shop's own currency (for shops pricing in RMB or HKD, under the equivalent of CHF 110, about ¥877).",
 rates:"Converted prices use approximate mid-December 2026 rates (1 CHF ≈ 1.08 EUR ≈ 1.18 USD ≈ 0.92 GBP); you pay in the shop's currency.",
 searchBrands:"Search brands…",dirTitle:"Brand directory",petiteOnly:"Petite line only",checkedOnly:"Terms checked only",brandsN:"brands",
 dirLede:"Women's fashion brands by region, from luxury houses to high street. Delivery and return terms are shown for {c}, as each brand or retailer publishes them; check at checkout, as terms change.",
@@ -1426,7 +1452,7 @@ de:{brandsWorld:"Marken weltweit",regions:{au:"Australien & Neuseeland",kr:"Süd
 fr:{brandsWorld:"Marques dans le monde",regions:{au:"Australie & Nouvelle-Zélande",kr:"Corée du Sud",sea:"Asie du Sud-Est",in:"Inde",latam:"Amérique latine",mea:"Moyen-Orient & Afrique"}},
 it:{brandsWorld:"Marchi nel mondo",regions:{au:"Australia e Nuova Zelanda",kr:"Corea del Sud",sea:"Sud-est asiatico",in:"India",latam:"America Latina",mea:"Medio Oriente e Africa"}},
 zh:{brandsWorld:"全球品牌",regions:{au:"澳大利亚与新西兰",kr:"韩国",sea:"东南亚",in:"印度",latam:"拉丁美洲",mea:"中东与非洲"}}};
-T.en.tagline='Small sizes, big markdowns, small prices: everything under 110, in GBP, EUR, CHF or USD.';T.de.tagline='Kleine Grössen, grosse Rabatte, kleine Preise: alles unter 110, in GBP, EUR, CHF oder USD.';T.fr.tagline='Petites tailles, grandes démarques, petits prix : tout à moins de 110, en GBP, EUR, CHF ou USD.';T.it.tagline='Taglie piccole, grandi ribassi, prezzi piccoli: tutto sotto 110, in GBP, EUR, CHF o USD.';T.zh.tagline='小尺码，大折扣，小价格：全部低于 110 英镑、欧元、瑞郎或美元。';T.en.tgP='XX-/X-/Small';T.en.tg7='70% plus off';T.en.tg11='Everything under 110 in local currency';T.de.tgP='XX-/X-/Small';T.de.tg7='70 % und mehr Rabatt';T.de.tg11='Alles unter 110 in Landeswährung';T.fr.tgP='XX-/X-/Small';T.fr.tg7='70 % de remise et plus';T.fr.tg11='Tout à moins de 110 en monnaie locale';T.it.tgP='XX-/X-/Small';T.it.tg7='Sconto del 70% e oltre';T.it.tg11='Tutto sotto 110 in valuta locale';T.zh.tgP='XXS / XS / S 码';T.zh.tg7='减价 70% 以上';T.zh.tg11='全部低于 110（当地货币）';
+T.en.qualityH='Quality tier';T.en.tagline='Small sizes, big markdowns, small prices: everything under 110, in GBP, EUR, CHF or USD.';T.de.qualityH='Qualitätsstufe';T.de.tagline='Kleine Grössen, grosse Rabatte, kleine Preise: alles unter 110, in GBP, EUR, CHF oder USD.';T.fr.qualityH='Niveau de qualité';T.fr.tagline='Petites tailles, grandes démarques, petits prix : tout à moins de 110, en GBP, EUR, CHF ou USD.';T.it.qualityH='Livello di qualità';T.it.tagline='Taglie piccole, grandi ribassi, prezzi piccoli: tutto sotto 110, in GBP, EUR, CHF o USD.';T.zh.qualityH='品质等级';T.zh.tagline='小尺码，大折扣，小价格：全部低于 110 英镑、欧元、瑞郎或美元。';T.en.tgP='XX-/X-/Small';T.en.tg7='70% plus off';T.en.tg11='Everything under 110 in local currency';T.de.tgP='XX-/X-/Small';T.de.tg7='70 % und mehr Rabatt';T.de.tg11='Alles unter 110 in Landeswährung';T.fr.tgP='XX-/X-/Small';T.fr.tg7='70 % de remise et plus';T.fr.tg11='Tout à moins de 110 en monnaie locale';T.it.tgP='XX-/X-/Small';T.it.tg7='Sconto del 70% e oltre';T.it.tg11='Tutto sotto 110 in valuta locale';T.zh.tgP='XXS / XS / S 码';T.zh.tg7='减价 70% 以上';T.zh.tg11='全部低于 110（当地货币）';
 T.en.checked='Checked';T.de.checked='Geprüft';T.fr.checked='Vérifié';T.it.checked='Verificato';T.zh.checked='核实日期';
 Object.keys(T4).forEach(l=>{T[l].brandsWorld=T4[l].brandsWorld;Object.assign(T[l].regions,T4[l].regions);});
 Object.assign(T.en.countries,CN2);
@@ -1466,9 +1492,12 @@ const LAST_SCAN=deals.reduce((m,d)=>d.checked&&new Date(d.checked)>new Date(m)?d
 deals.forEach(d=>{if(!d.scan)d.scan=/zalando\.co\.uk|booztlet/.test(d.url)?"b":"a";});
 deals.forEach(d=>{const [r,sh]=hostInfo(d.url);d.region=regionOf[d.brand]||r||"Other";d.shop=sh||d.brand;});
 const sizeMap={"0P":"XXS","2P":"XS","4P":"S","6P":"S","PS":"S","PXS":"XS","UK 4":"XXS","UK 6":"XS","UK 8":"S","XXS":"XXS","XS":"XS","S":"S","IT 38":"XS","W24":"XXS","W25":"XS","W26":"S","N1":"XS","0":"XS","1":"S","EU 34":"XS","EU 36":"S"};
+const TIERX={"house of holland":"pre","kasper":"high","alex evenings":"high","prettylittlething":"high","phase eight":"high","quiksilver":"high","8 by yoox":"high","spiewak":"high","selected femme":"high","oh polly":"high","good american":"pre","armani exchange":"high","marc cain":"pre","j.crew factory":"high","reiss":"pre","la doublej":"lux","acne studios":"lux"};
+const BRT=Object.fromEntries(BR.map(b=>[b.n.toLowerCase(),b.t]));
+deals.forEach(d=>{const k=d.brand.toLowerCase();d.tier=TIERX[k]||(BRT[k]&&BRT[k]!=="ret"?BRT[k]:"high");});
 deals.forEach(d=>{d.std=[...new Set(d.sizes.map(s=>sizeMap[s]).filter(Boolean))];if(!d.std.length&&/Petite/.test(d.sizes.join()))d.std=["XXS","XS","S"];d.chf=d.sale/RATE[d.cur];});
 const styleColour={"Casual":["#3f7f7a","#e3f1ef"],"Smart Casual":["#5b2a5e","#f1e6f3"],"Workwear":["#2b4a8b","#e8eefa"],"Formal":["#7a4b1f","#f6ece0"],"Occasionwear":["#c8566b","#fbe8eb"],"Black Tie":["#1d1424","#ebe7ee"]};
-const F={size:"all",style:"all",category:"all",wash:"all",brand:"all",cur:"all",region:"all"};
+const F={tier:"all",size:"all",style:"all",category:"all",wash:"all",brand:"all",cur:"all",region:"all"};
 let q="",sortBy="discount",near=false,incReg=true;
 const uniq=k=>[...new Set(deals.filter(d=>!d.near).map(d=>d[k]))].sort();
 const CHIPDEF=[];
@@ -1481,6 +1510,7 @@ chips('quickStyle','style',['Casual','Smart Casual','Workwear','Formal','Occasio
 chips('sizeFilters','size',['XXS','XS','S']);
 chips('catFilters','category',uniq('category'),v=>trm('cats',v));
 chips('washFilters','wash',['Machine wash','Hand wash','Dry clean','See label'],v=>trm('washes',v));
+chips('tierFilters','tier',['dp','lux','pre','high'],v=>v==='dp'?({en:'Luxury & premium',de:'Luxus & Premium',fr:'Luxe & premium',it:'Lusso & premium',zh:'奢侈与高端'})[PR.lang]||'Luxury & premium':trm('tiers',v));
 chips('brandFilters','brand',uniq('brand'));
 chips('regionFilters','region',uniq('region'));
 chips('currencyFilters','cur',uniq('cur'));
@@ -1518,6 +1548,7 @@ function render(){if($("lastScan"))$("lastScan").textContent=lastScanText();
     if(d.near&&!near)return false;
     if(d.cut==='regular'&&!incReg)return false;
     if(F.size!=='all'&&!d.std.includes(F.size))return false;
+    if(F.tier!=='all'&&(F.tier==='dp'?!['lux','pre'].includes(d.tier):d.tier!==F.tier))return false;
     if(F.style!=='all'&&d.style!==F.style)return false;
     if(F.category!=='all'&&d.category!==F.category)return false;
     if(F.wash!=='all'&&d.wash!==F.wash)return false;
@@ -1543,7 +1574,7 @@ function render(){if($("lastScan"))$("lastScan").textContent=lastScanText();
         <div class="name">${esc(d.name)}</div>
         <div class="price"><span class="now">${cv?'≈':''}${shown(d.cur,d.sale)}</span><span class="was">${shown(d.cur,d.orig)}</span><span class="save">${tr('save')} ${cv?tr('approx')+' ':''}${shown(d.cur,d.orig-d.sale)}</span>${cv?`<span class="orig">${tr('charged')} ${money(d.cur,d.sale)}</span>`:''}</div>
         ${freshHTML(d)}
-        <div class="tags"><span class="tag">${esc(trm('styles',d.style))}</span><span class="tag">${esc(trm('cats',d.category))}</span>${d.sizes.map(z=>`<span class="tag size">${esc(z)}</span>`).join('')}${d.near?`<span class="tag">${tr('nearTag')}</span>`:''}${noShip.includes(d.shop)?`<span class="tag noship">${esc(cn_('no'))}</span>`:''}</div>
+        <div class="tags"><span class="tag tier t-${d.tier}">${esc(trm('tiers',d.tier))}</span><span class="tag">${esc(trm('styles',d.style))}</span><span class="tag">${esc(trm('cats',d.category))}</span>${d.sizes.map(z=>`<span class="tag size">${esc(z)}</span>`).join('')}${d.near?`<span class="tag">${tr('nearTag')}</span>`:''}${noShip.includes(d.shop)?`<span class="tag noship">${esc(cn_('no'))}</span>`:''}</div>
         <div class="facts"><div><i>${tr('fabric')}</i><span>${esc(ph(d.material))}</span></div><div><i>${tr('care')}</i><span>${esc(ph(trm('washes',d.wash)))}</span></div></div>
         <a class="cta" href="${esc(d.url)}" target="_blank" rel="noopener"><span>${tr('shopAt')} ${esc(d.shop)}</span><span>→</span></a>
       </div></article>`;}).join('');
