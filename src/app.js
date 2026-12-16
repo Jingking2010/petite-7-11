@@ -157,7 +157,7 @@ const uniq=k=>[...new Set(deals.filter(d=>!d.near).map(d=>d[k]))].sort();
 const CHIPDEF=[];
 function chips(id,key,vals,lab){CHIPDEF.push([id,key,vals,lab]);
   const el=document.getElementById(id);
-  el.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;F[key]=b.dataset.v;drawChips();render();});}
+  el.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;F[key]=b.dataset.v;SHOWN=60;drawChips();render();});}
 function drawChips(){CHIPDEF.forEach(([id,key,vals,lab])=>{
   document.getElementById(id).innerHTML=['all',...vals].map(v=>`<button class="chip${F[key]===v?' on':''}" data-v="${esc(v)}">${v==='all'?(key==='style'?tr('allStyles'):tr('all')):esc(lab?lab(v):v)}</button>`).join('');});}
 chips('quickStyle','style',['Casual','Smart Casual','Workwear','Formal','Occasionwear','Black Tie'],v=>trm('styles',v));
@@ -167,6 +167,7 @@ chips('washFilters','wash',['Machine wash','Hand wash','Dry clean','See label'],
 chips('tierFilters','tier',['dp','lux','pre','high'],v=>v==='dp'?({en:'Luxury & premium',de:'Luxus & Premium',fr:'Luxe & premium',it:'Lusso & premium',zh:'奢侈与高端'})[PR.lang]||'Luxury & premium':trm('tiers',v));
 
 document.addEventListener('click',e=>{const b=e.target.closest('#shipFilters .chip');if(b){PR.country=b.dataset.v;PR.cur=COUNTRIES[PR.country]||PR.cur;showNoShip=false;refresh();return;}
+  if(e.target.closest('#moreBtn')){SHOWN+=60;render();return;}
   if(e.target.closest('#showNo')){showNoShip=true;render();}else if(e.target.closest('#hideNo')){showNoShip=false;render();}});
 chips('regionFilters','region',uniq('region'));
 chips('currencyFilters','cur',uniq('cur'));
@@ -198,7 +199,7 @@ fr:{no:"Pas de livraison vers {c}",head:"Livraison vers",yes:"Livraison vers {c}
 it:{no:"Non spedisce in {c}",head:"Spedisce in",yes:"Spedisce in {c}",unk:"Spedizione in {c} non confermata",hidden:"{n} capi nascosti perché il negozio non spedisce in {c}.",show:"Mostra comunque",hide:"Nascondi di nuovo"},
 zh:{no:"不配送至{c}",head:"配送至",yes:"可配送至{c}",unk:"是否配送至{c}未确认",hidden:"已隐藏 {n} 件：该商店不配送至{c}。",show:"仍然显示",hide:"重新隐藏"}};
 const sh_=(k,o={})=>((SHT[PR.lang]||SHT.en)[k]||"").replace("{c}",o.c||"").replace("{n}",o.n||"");
-let showNoShip=false;
+let showNoShip=false,SHOWN=60;
 function shipTag(d){const c=trm('countries',PR.country),s=shipState(d,PR.country);
   return s==="yes"?`<span class="tag ship ok">✓ ${esc(sh_('yes',{c}))}</span>`:s==="unk"?`<span class="tag ship unk">${esc(sh_('unk',{c}))}</span>`:`<span class="tag noship">✕ ${esc(sh_('no',{c}))}</span>`;}
 function dayDiff(iso){const a=new Date(iso),n=new Date();const d0=Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()),d1=Date.UTC(n.getFullYear(),n.getMonth(),n.getDate());return Math.round((d1-d0)/864e5);}
@@ -238,7 +239,7 @@ function render(){if($("lastScan"))$("lastScan").textContent=lastScanText();
   if($("shipFilters")){$("shipHead").textContent=sh_('head');$("shipFilters").innerHTML=Object.keys(COUNTRIES).map(c=>`<button class="chip${c===PR.country?' on':''}" data-v="${c}">${esc(trm('countries',c))}</button>`).join('');}
   const cName=trm('countries',PR.country);
   const hidNote=hiddenNo&&!showNoShip?`<div class="shipnote">${esc(sh_('hidden',{n:hiddenNo,c:cName}))} <button class="linkbtn" id="showNo">${esc(sh_('show'))}</button></div>`:(showNoShip&&deals.some(d=>shipState(d,PR.country)==="no")?`<div class="shipnote"><button class="linkbtn" id="hideNo">${esc(sh_('hide'))}</button></div>`:"");
-  $("grid").innerHTML=hidNote+(PR.country==="CN"?`<div class="cnnote">${esc(cn_('note'))}</div>`:"")+list.map(d=>{const pc=PANEL[d.style]||"#ff86b0";
+  $("grid").innerHTML=hidNote+(PR.country==="CN"?`<div class="cnnote">${esc(cn_('note'))}</div>`:"")+list.slice(0,SHOWN).map(d=>{const pc=PANEL[d.style]||"#ff86b0";
     const cv=d.cur!==PR.cur;
     return `<article class="card">
       <div class="pic" style="--c:${pc}">${art(d)}<span class="stk${d.near?' near':''}">−${d.discount}%</span><span class="cut">${d.cut==='regular'?tr('regularCut'):tr('petiteCut')}</span></div>
@@ -250,7 +251,7 @@ function render(){if($("lastScan"))$("lastScan").textContent=lastScanText();
         <div class="tags"><span class="tag tier t-${d.tier}">${esc(trm('tiers',d.tier))}</span><span class="tag">${esc(trm('styles',d.style))}</span><span class="tag">${esc(trm('cats',d.category))}</span>${d.sizes.map(z=>`<span class="tag size">${esc(z)}</span>`).join('')}${d.near?`<span class="tag">${tr('nearTag')}</span>`:''}${shipTag(d)}</div>
         <div class="facts"><div><i>${tr('fabric')}</i><span>${esc(ph(d.material))}</span></div><div><i>${tr('care')}</i><span>${esc(ph(trm('washes',d.wash)))}</span></div></div>
         <a class="cta" href="${esc(d.url)}" target="_blank" rel="noopener"><span>${tr('shopAt')} ${esc(d.shop)}</span><span>→</span></a>
-      </div></article>`;}).join('');
+      </div></article>`;}).join('')+(list.length>SHOWN?`<div class="more"><button class="morebtn" id="moreBtn">${esc(({en:'Show more',de:'Mehr zeigen',fr:'Voir plus',it:'Mostra altri',zh:'显示更多'})[PR.lang]||'Show more')} (${list.length-SHOWN})</button></div>`:'');
 }
 function renderLive(){if(!$("liveRow"))return;$("liveRow").innerHTML=LIVE.map(l=>`<a class="live" href="${esc(l.u)}" target="_blank" rel="noopener"><b>${esc(l.n)} ↗</b><small>${esc(l.d)}</small></a>`).join('');}
 $("toggle").onclick=()=>$("panel").classList.toggle('open');

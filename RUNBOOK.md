@@ -15,14 +15,21 @@ A piece qualifies only if ALL hold, read from the shop's own page today:
    - price changed but still qualifies → update `sale`/`orig`;
    - shop shows an explicit low-stock count ("only 2 left") → set `left:2`; otherwise leave `left` out;
    - set `checked:"YYYY-MM-DDTHH:MM:00+01:00"` (Swiss time of the check).
-2. Look for new pieces in size-filtered sale listings sorted by biggest discount, e.g.
-   - Zalando UK: https://www.zalando.co.uk/womens-clothing-sale/__size-XS/?order=sale (also `__size-S`, `__size-XXS`)
-   - Booztlet: https://www.booztlet.com/eu/en/women/clothing (filter Discount)
-   - YOOX, Farfetch sale, and from 26 Dec the UK department-store sales (Liberty, Harrods, Selfridges, Harvey Nichols).
-   - US department stores: Nordstrom Rack, Saks Off 5th, Bloomingdale's, Macy's (petites), Dillard's (petites), Neiman Marcus.
-   - Chinese designers (quality first): look for Shushu/Tong, Yuhan Wang, Susan Fang, Rui, Huishan Zhang, Uma Wang, Ms Min, Icicle, Shang Xia, Didu, Comme Moi and similar labels on SSENSE, Farfetch, FWRD, Revolve, Lane Crawford, The Outnet and the brands' own sites. Only list pieces confirmed on the shop's own product page (search-engine snippets are not enough). Add new labels to `src/more_brands.js` with tier lux or pre.
-   Add qualifying pieces with fields: name, brand, category (Outerwear/Dresses/Trousers/Tops/Knitwear/Jumpsuits/Skirts), sizes, sale, orig, cur, style (Casual/Smart Casual/Workwear/Formal/Occasionwear/Black Tie), wash, material ("See product page" if not read), url (the shop's product page), cut ("regular" unless petite), checked.
-   Keep the mix varied and prefer quality: favour luxury and premium labels (tier lux/pre in the directory) over fast fashion when choosing among qualifying pieces. Keep the mix varied: at most about 8 new pieces from any one brand per run.
+2. HARVEST new pieces at scale (the main job; aim for hundreds of new pieces per run until the listing is exhausted).
+   Method: open each shop's own sale listing filtered to one size (XXS, then XS, then S) and sorted by biggest discount, and read the whole listing page. Every item on a size-filtered listing is in stock in that size, and the listing shows the shop's own sale and original prices, so it counts as the shop's own page: take qualifying items straight from it (material and wash "See product page"). Go to the next page and keep going while the page still contains items at 70% or more off; stop when a whole page has none. Use browser_snapshot with `find`/`filter`/offset to read long pages in parts rather than skipping them.
+   Sources, in priority order (find the size filter and discount sort on each site yourself):
+   - Zalando: zalando.co.uk (e.g. https://www.zalando.co.uk/womens-clothing-sale/__size-XS/?order=sale, next pages with &p=2, &p=3 ...), plus the Swiss and German Zalando sites in CHF and EUR.
+   - ASOS sale and ASOS Petite sale; PrettyLittleThing petite sale; Next and Very petite sale; Boohoo petite if it loads.
+   - Booztlet (filter Discount 70%+), YOOX sale, About You outlet, Zalando Lounge only if no sign-in is needed.
+   - Designer: Farfetch sale (final price after any automatic promotion; a promo code that must be typed counts only if the site shows it), The Outnet, Net-a-Porter and Mytheresa sales, SSENSE, Lane Crawford, FWRD, Revolve.
+   - US: Nordstrom Rack, Saks Off 5th, Bloomingdale's, Macy's petites, Dillard's petites, Neiman Marcus, J.Crew Factory, Kasper, Alex Evenings.
+   - From 26 Dec 2026: Liberty, Harrods, Selfridges, Harvey Nichols winter sales.
+   - Chinese designers (quality first): Shushu/Tong, Yuhan Wang, Susan Fang, Rui, Huishan Zhang, Uma Wang, Ms Min, Icicle, Shang Xia, Didu, Comme Moi and similar, on the stores above and the brands' own sites. Only list pieces confirmed on the shop's own page (search-engine snippets are not enough).
+   Record for each piece: name, brand, category (Outerwear/Dresses/Trousers/Tops/Knitwear/Jumpsuits/Skirts), sizes (the size filters it appeared under), sale, orig, cur, style (Casual/Smart Casual/Workwear/Formal/Occasionwear/Black Tie), wash and material ("See product page" unless read), url (the product page link from the listing), cut ("regular" unless the item is petite), checked (Swiss time).
+   No per-brand cap. Avoid near-duplicates: at most 2 colourways of the same style. If the same piece appears under several size filters, merge the sizes into one entry.
+   New shops: add the shop's hostname to `hostInfo` in `src/app.js` so cards say "Shop at <shop>", add its home country to `SHIPS` (and `only:true` if the shop's own pages say it delivers only there), and add the shop to `src/more_brands.js` if missing.
+   Quality: tag nothing extra; the site shows each brand's tier from the directory. Add newly seen brands to `src/more_brands.js` with a sensible tier (lux, pre or high).
+   Volume guide: the site pages 60 pieces at a time, so thousands of pieces are fine. Commit and push after each shop (build first), so a long run never loses work.
 3. Never invent prices, sizes, stock counts, materials or terms. Never bypass CAPTCHAs, bot checks, sign-ins or paywalls; never use proxies or mirrors; skip a shop that blocks normal browsing and note it.
 4. Do not copy shop photos into the site.
    When a shop's own delivery page confirms which countries it delivers to (or that it delivers only to its home country), update `SHIPS` in `src/app.js` for that shop. The site hides pieces from shops marked as not delivering to the visitor's chosen country.
