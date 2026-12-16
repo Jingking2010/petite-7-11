@@ -268,6 +268,8 @@ footer .wrap>*{max-width:62em}
 <script>
 {
 const K="https://www.kasper.com/products/", A="https://alexevenings.com/products/", P="https://www.prettylittlething.com/product/";
+// LAST_SCAN: time of the most recent full scan (Europe/Zurich). Each piece may carry checked:"ISO time" from its own check.
+const LAST_SCAN="2026-12-16T13:05:00+01:00";
 const deals=[
  // KASPER — petite suiting (USD)
  {name:"Petite One Button Blazer, Compression Suiting (Bottle Teal)",brand:"Kasper",category:"Outerwear",sizes:["2P"],sale:41.99,orig:140,cur:"USD",style:"Workwear",wash:"Dry clean",material:"67% Viscose, 29% Nylon, 4% Elastane",url:K+"petite-size-one-button-blazer-compression-suiting-bottle-teal"},
@@ -1450,8 +1452,7 @@ deals.forEach(d=>d.discount=Math.round((1-d.sale/d.orig)*100));
 const regionOf={"Kasper":"US","Alex Evenings":"US","J.Crew Factory":"US","PrettyLittleThing":"UK","Phase Eight":"UK","Reiss":"UK"};
 const hostInfo=u=>/zalando\.co\.uk/.test(u)?["UK","Zalando"]:/booztlet/.test(u)?["EU","Booztlet"]:/yoox\.com/.test(u)?["EU","YOOX"]:/ohpolly/.test(u)?["UK","Oh Polly"]:/goodamerican/.test(u)?["US","Good American"]:[null,null];
 const SCANS={a:{from:"2026-12-15",to:"2026-12-16"},b:{from:"2026-12-16T13:05:00+01:00",to:"2026-12-16T13:05:00+01:00",time:true}};
-const LAST_SCAN="2026-12-16T13:05:00+01:00";
-deals.forEach(d=>{if(!d.scan)d.scan=/zalando\.co\.uk|booztlet/.test(d.url)?"b":"a";});
+deals.forEach(d=>{if(!d.checked&&!d.scan)d.scan=/zalando\.co\.uk|booztlet/.test(d.url)?"b":"a";});
 deals.forEach(d=>{const [r,sh]=hostInfo(d.url);d.region=regionOf[d.brand]||r||"Other";d.shop=sh||d.brand;});
 const sizeMap={"0P":"XXS","2P":"XS","4P":"S","6P":"S","PS":"S","PXS":"XS","UK 4":"XXS","UK 6":"XS","UK 8":"S","XXS":"XXS","XS":"XS","S":"S","IT 38":"XS","W24":"XXS","W25":"XS","W26":"S","N1":"XS","0":"XS","1":"S","EU 34":"XS","EU 36":"S"};
 deals.forEach(d=>{d.std=[...new Set(d.sizes.map(s=>sizeMap[s]).filter(Boolean))];if(!d.std.length&&/Petite/.test(d.sizes.join()))d.std=["XXS","XS","S"];d.chf=d.sale/RATE[d.cur];});
@@ -1483,7 +1484,7 @@ const LOC={en:"en-GB",de:"de-CH",fr:"fr-CH",it:"it-CH",zh:"zh-CN"};
 const FR={en:{checked:"Price checked",lastScan:"Last scan",left:"only {n} left",stale:"price may have changed"},de:{checked:"Preis geprüft",lastScan:"Letzter Scan",left:"nur noch {n}",stale:"Preis kann sich geändert haben"},fr:{checked:"Prix vérifié",lastScan:"Dernier scan",left:"plus que {n}",stale:"le prix a pu changer"},it:{checked:"Prezzo verificato",lastScan:"Ultima scansione",left:"solo {n} rimasti",stale:"il prezzo potrebbe essere cambiato"},zh:{checked:"价格核实于",lastScan:"最近扫描",left:"仅剩 {n} 件",stale:"价格可能已变动"}};
 const fr_=k=>(FR[PR.lang]||FR.en)[k];
 function dayDiff(iso){const a=new Date(iso),n=new Date();const d0=Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()),d1=Date.UTC(n.getFullYear(),n.getMonth(),n.getDate());return Math.round((d1-d0)/864e5);}
-function freshHTML(d){const s=SCANS[d.scan]||SCANS.a,loc=LOC[PR.lang]||"en-GB";
+function freshHTML(d){const s=d.checked?{from:d.checked,to:d.checked,time:true}:(SCANS[d.scan]||SCANS.a),loc=LOC[PR.lang]||"en-GB";
   const fD=x=>new Date(x).toLocaleDateString(loc,{day:"numeric",month:"short",timeZone:"Europe/Zurich"});
   const sameM=s.from.slice(0,7)===s.to.slice(0,7),dOnly=x=>new Date(x).toLocaleDateString(loc,{day:"numeric",timeZone:"Europe/Zurich"});
   let lab=s.from.slice(0,10)===s.to.slice(0,10)?fD(s.from):(sameM&&PR.lang!=="zh"?dOnly(s.from).replace(/\.$/,"")+"–"+fD(s.to):fD(s.from)+"–"+fD(s.to));
