@@ -69,7 +69,6 @@ const deals=[
  {name:"Midi Dress",brand:"Marc Cain",category:"Dresses",sizes:["N1"],sale:69,orig:299,cur:"EUR",style:"Workwear",wash:"See label",material:"Not stated on listing",url:"https://www.yoox.com/ch/15499748CD/item",cut:"regular"},
  {name:"Modal Sweetheart-Neck Low-Back Unitard (White)",brand:"Oh Polly",category:"Jumpsuits",sizes:["XXS"],sale:10,orig:42,cur:"GBP",style:"Casual",wash:"See label",material:"Modal jersey",url:"https://www.ohpolly.com/products/vera-sweetheart-neckline-low-back-romper-white",cut:"regular"},
  {name:"Slinky Jersey Cut-Out Ruffle-Trim Mini Dress (Buttercream)",brand:"Oh Polly",category:"Dresses",sizes:["UK 4","UK 6","UK 8"],sale:12,orig:45,cur:"GBP",style:"Occasionwear",wash:"See label",material:"Slinky jersey",url:"https://www.ohpolly.com/products/zivanka-slinky-jersey-cut-out-ruffle-mini-dress-buttercream",cut:"regular"},
- {name:"Cozy Knit Crew Neck (Bark)",brand:"Good American",category:"Knitwear",sizes:["S"],sale:48.99,orig:168,cur:"USD",style:"Casual",wash:"See label",material:"Knit (fibre not stated)",url:"https://www.goodamerican.com/products/cozy-knit-crew-neck-bark003",cut:"regular"},
  {name:"Shirt",brand:"ba&sh",category:"Tops",sizes:["0","1"],sale:57,orig:185,cur:"EUR",style:"Smart Casual",wash:"See label",material:"Not stated on listing",url:"https://www.yoox.com/ch/10759162SN/item",cut:"regular",near:true},
 
  // NEAR-MISSES (shown only when toggled)
