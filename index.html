@@ -68,7 +68,7 @@ a{color:inherit}button,select,input{font:inherit;color:inherit;letter-spacing:in
 .chip.on{color:var(--ink);border-bottom-color:var(--acc)}
 .toggle{flex:none;font-size:.86rem;display:flex;align-items:center;gap:6px;color:var(--mute)}
 .panel{display:none;margin-top:10px;border-top:1px solid var(--line);padding-top:14px}
-.panel.open{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px 28px}
+.panel.open{max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:24px;-webkit-overflow-scrolling:touch;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px 28px}
 .group h4{font-weight:500;font-size:.82rem;margin-bottom:4px}
 .group .row{display:flex;flex-wrap:wrap;gap:2px 16px}
 .panel-foot{grid-column:1/-1;display:flex;gap:22px;align-items:center;flex-wrap:wrap;font-size:.86rem;border-top:1px solid var(--line);padding-top:12px}
@@ -187,6 +187,9 @@ footer .wrap>*{max-width:62em}
 .cnnote{grid-column:1/-1;font-size:.82rem;line-height:1.5;color:var(--ink);background:var(--t1);padding:12px 14px;margin-bottom:6px}
 .tag.noship{color:var(--acc);border-color:var(--acc)}
 .tag.tier{border-color:var(--teal);color:var(--teal)}.tag.t-lux{border-color:var(--acc);color:var(--acc)}
+.tag.ship.ok{color:var(--teal);border-color:var(--teal)}.tag.ship.unk{color:var(--mute);border-style:dashed}
+.shipnote{grid-column:1/-1;font-size:.82rem;color:var(--mute);padding:4px 0 6px}
+.linkbtn{background:none;border:0;padding:0;color:var(--acc);text-decoration:underline;cursor:pointer;font:inherit}
 </style>
 </head>
 <body>
@@ -224,6 +227,7 @@ footer .wrap>*{max-width:62em}
     <div class="group"><h4 data-t="wash"></h4><div class="row" id="washFilters"></div></div>
     <div class="group"><h4 data-t="qualityH"></h4><div class="row" id="tierFilters"></div></div>
     <div class="group"><h4 data-t="brand"></h4><div class="row" id="brandFilters"></div></div>
+    <div class="group"><h4 id="shipHead"></h4><div class="row" id="shipFilters"></div></div>
     <div class="group"><h4 data-t="region"></h4><div class="row" id="regionFilters"></div></div>
     <div class="group"><h4 data-t="shopCur"></h4><div class="row" id="currencyFilters"></div></div>
     <div class="panel-foot">
@@ -1513,6 +1517,8 @@ chips('catFilters','category',uniq('category'),v=>trm('cats',v));
 chips('washFilters','wash',['Machine wash','Hand wash','Dry clean','See label'],v=>trm('washes',v));
 chips('tierFilters','tier',['dp','lux','pre','high'],v=>v==='dp'?({en:'Luxury & premium',de:'Luxus & Premium',fr:'Luxe & premium',it:'Lusso & premium',zh:'奢侈与高端'})[PR.lang]||'Luxury & premium':trm('tiers',v));
 chips('brandFilters','brand',uniq('brand'));
+document.addEventListener('click',e=>{const b=e.target.closest('#shipFilters .chip');if(b){PR.country=b.dataset.v;PR.cur=COUNTRIES[PR.country]||PR.cur;showNoShip=false;refresh();return;}
+  if(e.target.closest('#showNo')){showNoShip=true;render();}else if(e.target.closest('#hideNo')){showNoShip=false;render();}});
 chips('regionFilters','region',uniq('region'));
 chips('currencyFilters','cur',uniq('cur'));
 
@@ -1534,6 +1540,18 @@ const PH={de:{"See product page":"Siehe Produktseite","Not stated on listing":"N
 const ph=s=>((PH[PR.lang]||{})[s])||s;
 const cn_=k=>(CNTXT[PR.lang]||CNTXT.en)[k];
 const NO_SHIP={CN:["Zalando"]};
+// What is known about where each shop (as linked) delivers. yes = confirmed; only = delivers only to the listed countries.
+const SHIPS={"Zalando":{yes:["UK"],only:true},"Kasper":{yes:["US"]},"Alex Evenings":{yes:["US"]},"J.Crew Factory":{yes:["US"]},"Good American":{yes:["US"]},"PrettyLittleThing":{yes:["UK"]},"Phase Eight":{yes:["UK"]},"Oh Polly":{yes:["UK"]},"Reiss":{yes:["UK"]},"YOOX":{yes:["CH"]}};
+function shipState(d,c){const s=SHIPS[d.shop];if(!s)return"unk";if(s.yes.includes(c))return"yes";return s.only?"no":"unk";}
+const SHT={en:{no:"Doesn't deliver to {c}",head:"Delivers to",yes:"Delivers to {c}",unk:"Delivery to {c} not confirmed",hidden:"{n} pieces hidden because the shop doesn't deliver to {c}.",show:"Show anyway",hide:"Hide them again"},
+de:{no:"Liefert nicht nach {c}",head:"Liefert nach",yes:"Liefert nach {c}",unk:"Lieferung nach {c} nicht bestätigt",hidden:"{n} Teile ausgeblendet, weil der Shop nicht nach {c} liefert.",show:"Trotzdem zeigen",hide:"Wieder ausblenden"},
+fr:{no:"Pas de livraison vers {c}",head:"Livraison vers",yes:"Livraison vers {c} : oui",unk:"Livraison vers {c} non confirmée",hidden:"{n} articles masqués : la boutique ne livre pas vers {c}.",show:"Afficher quand même",hide:"Masquer à nouveau"},
+it:{no:"Non spedisce in {c}",head:"Spedisce in",yes:"Spedisce in {c}",unk:"Spedizione in {c} non confermata",hidden:"{n} capi nascosti perché il negozio non spedisce in {c}.",show:"Mostra comunque",hide:"Nascondi di nuovo"},
+zh:{no:"不配送至{c}",head:"配送至",yes:"可配送至{c}",unk:"是否配送至{c}未确认",hidden:"已隐藏 {n} 件：该商店不配送至{c}。",show:"仍然显示",hide:"重新隐藏"}};
+const sh_=(k,o={})=>((SHT[PR.lang]||SHT.en)[k]||"").replace("{c}",o.c||"").replace("{n}",o.n||"");
+let showNoShip=false;
+function shipTag(d){const c=trm('countries',PR.country),s=shipState(d,PR.country);
+  return s==="yes"?`<span class="tag ship ok">✓ ${esc(sh_('yes',{c}))}</span>`:s==="unk"?`<span class="tag ship unk">${esc(sh_('unk',{c}))}</span>`:`<span class="tag noship">✕ ${esc(sh_('no',{c}))}</span>`;}
 function dayDiff(iso){const a=new Date(iso),n=new Date();const d0=Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()),d1=Date.UTC(n.getFullYear(),n.getMonth(),n.getDate());return Math.round((d1-d0)/864e5);}
 function freshHTML(d){const s=d.checked?{from:d.checked,to:d.checked,time:true}:(SCANS[d.scan]||SCANS.a),loc=LOC[PR.lang]||"en-GB";
   const fD=x=>new Date(x).toLocaleDateString(loc,{day:"numeric",month:"short",timeZone:"Europe/Zurich"});
@@ -1545,7 +1563,9 @@ function freshHTML(d){const s=d.checked?{from:d.checked,to:d.checked,time:true}:
   return `<div class="fresh ${cls}"${cls==="old"?` title="${esc(fr_('stale'))}"`:''}><i></i>${esc(fr_('checked'))} ${esc(lab)}${ago?` · ${esc(ago)}`:''}${d.left?` · <b>${esc(fr_('left').replace('{n}',d.left))}</b>`:''}</div>`;}
 function lastScanText(){const loc=LOC[PR.lang]||"en-GB";const t=new Date(LAST_SCAN);return fr_('lastScan')+": "+t.toLocaleDateString(loc,{day:"numeric",month:"short",year:"numeric",timeZone:"Europe/Zurich"})+", "+t.toLocaleTimeString(loc,{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Zurich"})+" CET";}
 function render(){if($("lastScan"))$("lastScan").textContent=lastScanText();
+  let hiddenNo=0;
   let list=deals.filter(d=>{
+    if(!showNoShip&&shipState(d,PR.country)==="no"){hiddenNo++;return false;}
     if(d.near&&!near)return false;
     if(d.cut==='regular'&&!incReg)return false;
     if(F.size!=='all'&&!d.std.includes(F.size))return false;
@@ -1566,7 +1586,10 @@ function render(){if($("lastScan"))$("lastScan").textContent=lastScanText();
   $("resCount").textContent=`${list.length} ${list.length===1?tr('piece'):tr('piecesN')}`;
   if(!list.length){$("grid").innerHTML=`<div class="empty">${tr('empty')}</div>`;return;}
   const noShip=NO_SHIP[PR.country]||[];
-  $("grid").innerHTML=(PR.country==="CN"?`<div class="cnnote">${esc(cn_('note'))}</div>`:"")+list.map(d=>{const pc=PANEL[d.style]||"#ff86b0";
+  if($("shipFilters")){$("shipHead").textContent=sh_('head');$("shipFilters").innerHTML=Object.keys(COUNTRIES).map(c=>`<button class="chip${c===PR.country?' on':''}" data-v="${c}">${esc(trm('countries',c))}</button>`).join('');}
+  const cName=trm('countries',PR.country);
+  const hidNote=hiddenNo&&!showNoShip?`<div class="shipnote">${esc(sh_('hidden',{n:hiddenNo,c:cName}))} <button class="linkbtn" id="showNo">${esc(sh_('show'))}</button></div>`:(showNoShip&&deals.some(d=>shipState(d,PR.country)==="no")?`<div class="shipnote"><button class="linkbtn" id="hideNo">${esc(sh_('hide'))}</button></div>`:"");
+  $("grid").innerHTML=hidNote+(PR.country==="CN"?`<div class="cnnote">${esc(cn_('note'))}</div>`:"")+list.map(d=>{const pc=PANEL[d.style]||"#ff86b0";
     const cv=d.cur!==PR.cur;
     return `<article class="card">
       <div class="pic" style="--c:${pc}">${art(d)}<span class="stk${d.near?' near':''}">−${d.discount}%</span><span class="cut">${d.cut==='regular'?tr('regularCut'):tr('petiteCut')}</span></div>
@@ -1575,7 +1598,7 @@ function render(){if($("lastScan"))$("lastScan").textContent=lastScanText();
         <div class="name">${esc(d.name)}</div>
         <div class="price"><span class="now">${cv?'≈':''}${shown(d.cur,d.sale)}</span><span class="was">${shown(d.cur,d.orig)}</span><span class="save">${tr('save')} ${cv?tr('approx')+' ':''}${shown(d.cur,d.orig-d.sale)}</span>${cv?`<span class="orig">${tr('charged')} ${money(d.cur,d.sale)}</span>`:''}</div>
         ${freshHTML(d)}
-        <div class="tags"><span class="tag tier t-${d.tier}">${esc(trm('tiers',d.tier))}</span><span class="tag">${esc(trm('styles',d.style))}</span><span class="tag">${esc(trm('cats',d.category))}</span>${d.sizes.map(z=>`<span class="tag size">${esc(z)}</span>`).join('')}${d.near?`<span class="tag">${tr('nearTag')}</span>`:''}${noShip.includes(d.shop)?`<span class="tag noship">${esc(cn_('no'))}</span>`:''}</div>
+        <div class="tags"><span class="tag tier t-${d.tier}">${esc(trm('tiers',d.tier))}</span><span class="tag">${esc(trm('styles',d.style))}</span><span class="tag">${esc(trm('cats',d.category))}</span>${d.sizes.map(z=>`<span class="tag size">${esc(z)}</span>`).join('')}${d.near?`<span class="tag">${tr('nearTag')}</span>`:''}${shipTag(d)}</div>
         <div class="facts"><div><i>${tr('fabric')}</i><span>${esc(ph(d.material))}</span></div><div><i>${tr('care')}</i><span>${esc(ph(trm('washes',d.wash)))}</span></div></div>
         <a class="cta" href="${esc(d.url)}" target="_blank" rel="noopener"><span>${tr('shopAt')} ${esc(d.shop)}</span><span>→</span></a>
       </div></article>`;}).join('');

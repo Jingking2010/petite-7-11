@@ -67,7 +67,7 @@ a{color:inherit}button,select,input{font:inherit;color:inherit;letter-spacing:in
 .chip.on{color:var(--ink);border-bottom-color:var(--acc)}
 .toggle{flex:none;font-size:.86rem;display:flex;align-items:center;gap:6px;color:var(--mute)}
 .panel{display:none;margin-top:10px;border-top:1px solid var(--line);padding-top:14px}
-.panel.open{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px 28px}
+.panel.open{max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:24px;-webkit-overflow-scrolling:touch;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px 28px}
 .group h4{font-weight:500;font-size:.82rem;margin-bottom:4px}
 .group .row{display:flex;flex-wrap:wrap;gap:2px 16px}
 .panel-foot{grid-column:1/-1;display:flex;gap:22px;align-items:center;flex-wrap:wrap;font-size:.86rem;border-top:1px solid var(--line);padding-top:12px}
@@ -186,5 +186,8 @@ footer .wrap>*{max-width:62em}
 .cnnote{grid-column:1/-1;font-size:.82rem;line-height:1.5;color:var(--ink);background:var(--t1);padding:12px 14px;margin-bottom:6px}
 .tag.noship{color:var(--acc);border-color:var(--acc)}
 .tag.tier{border-color:var(--teal);color:var(--teal)}.tag.t-lux{border-color:var(--acc);color:var(--acc)}
+.tag.ship.ok{color:var(--teal);border-color:var(--teal)}.tag.ship.unk{color:var(--mute);border-style:dashed}
+.shipnote{grid-column:1/-1;font-size:.82rem;color:var(--mute);padding:4px 0 6px}
+.linkbtn{background:none;border:0;padding:0;color:var(--acc);text-decoration:underline;cursor:pointer;font:inherit}
 </style>
 </head>
