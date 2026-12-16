@@ -1,7 +1,27 @@
 
 // ===== MORE BRANDS (added 16 Dec 2026; delivery terms not checked yet) =====
 // Compact rows: name|country|region|tier|petite(1/0)
-const MORE=`Target|US|us|ret|0
+const MORE=`Soyaconcept|DK|nordic|high|0
+Abrand|AU|au|high|0
+Lee Jeans|US|us|high|0
+Culture|DK|nordic|high|0
+2NDDAY|DK|nordic|pre|0
+Calvin Klein Jeans|US|us|pre|0
+Copenhagen Muse|DK|nordic|high|0
+HUGO BLUE|DE|west|pre|0
+Girlfriend Collective|US|us|high|0
+Noella|DK|nordic|high|0
+MbyM|DK|nordic|high|0
+Saint Tropez|DK|nordic|high|0
+Levete Room|DK|nordic|high|0
+Rue de Tokyo|DK|nordic|pre|0
+Swix|NO|nordic|high|0
+Lollys Laundry|DK|nordic|pre|0
+Soaked in Luxury|DK|nordic|high|0
+BOSS|DE|west|pre|0
+Gant|SE|nordic|pre|0
+nué notes|DK|nordic|pre|0
+Target|US|us|ret|0
 Walmart|US|us|ret|0
 Amazon Fashion|US|us|ret|0
 Marshalls|US|us|ret|0

@@ -145,7 +145,7 @@ const SCANS={a:{from:"2026-12-15",to:"2026-12-16"},b:{from:"2026-12-16T13:05:00+
 const LAST_SCAN=deals.reduce((m,d)=>d.checked&&new Date(d.checked)>new Date(m)?d.checked:m,"2026-12-16T13:05:00+01:00");
 deals.forEach(d=>{if(!d.scan)d.scan=/zalando\.co\.uk|booztlet/.test(d.url)?"b":"a";});
 deals.forEach(d=>{const [r,sh]=hostInfo(d.url);d.region=regionOf[d.brand]||r||"Other";d.shop=sh||d.brand;});
-const sizeMap={"0P":"XXS","2P":"XS","4P":"S","6P":"S","PS":"S","PXS":"XS","UK 4":"XXS","UK 6":"XS","UK 8":"S","XXS":"XXS","XS":"XS","S":"S","IT 38":"XS","W24":"XXS","W25":"XS","W26":"S","N1":"XS","0":"XS","1":"S","EU 34":"XS","EU 36":"S"};
+const sizeMap={"0P":"XXS","2P":"XS","4P":"S","6P":"S","PS":"S","PXS":"XS","UK 4":"XXS","UK 6":"XS","UK 8":"S","XXS":"XXS","XS":"XS","S":"S","IT 38":"XS","W24":"XXS","W25":"XS","W26":"S","N1":"XS","0":"XS","1":"S","EU 32":"XXS","EU 34":"XS","EU 36":"S"};
 const TIERX={"house of holland":"pre","kasper":"high","alex evenings":"high","prettylittlething":"high","phase eight":"high","quiksilver":"high","8 by yoox":"high","spiewak":"high","selected femme":"high","oh polly":"high","good american":"pre","armani exchange":"high","marc cain":"pre","j.crew factory":"high","reiss":"pre","la doublej":"lux","acne studios":"lux"};
 const BRT=Object.fromEntries(BR.map(b=>[b.n.toLowerCase(),b.t]));
 deals.forEach(d=>{const k=d.brand.toLowerCase();d.tier=TIERX[k]||(BRT[k]&&BRT[k]!=="ret"?BRT[k]:"high");});
