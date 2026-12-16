@@ -1,0 +1,10 @@
+{
+  "sources": [
+    {"name": "verified-seed", "type": "site_json", "path": "feeds/seed_verified_2026-12-15.json"}
+  ],
+  "_examples_for_later": [
+    {"name": "rakuten-brandX", "type": "google_merchant", "path": "https://<feed URL from your Rakuten account>", "currency": "EUR"},
+    {"name": "awin-brandY", "type": "google_merchant", "path": "feeds/awin_brandY.csv"},
+    {"name": "shop-z", "type": "shopify", "path": "feeds/shop_z_products.json", "brand": "Shop Z", "currency": "USD", "base_url": "https://shop-z.example"}
+  ]
+}

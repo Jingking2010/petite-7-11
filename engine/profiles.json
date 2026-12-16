@@ -1,0 +1,10 @@
+[
+  {"id": "sample-a", "name": "Sample subscriber A", "sizes": ["XXS", "XS"], "petite_only": true, "currency": "CHF",
+   "max_price": 80, "brands": ["Kasper", "J.Crew Factory"], "categories": ["Outerwear"], "styles": ["Workwear"],
+   "avoid_care": ["Dry clean"]},
+  {"id": "sample-b", "name": "Sample subscriber B", "sizes": ["XS", "S"], "petite_only": false, "currency": "GBP",
+   "max_price": 60, "brands": ["Alex Evenings"], "categories": ["Dresses"], "styles": ["Occasionwear", "Black Tie"]},
+  {"id": "sample-c", "name": "Sample subscriber C", "sizes": ["S"], "petite_only": false, "currency": "EUR",
+   "max_price": 110, "brands": [], "categories": ["Knitwear", "Trousers"], "styles": ["Casual"],
+   "avoid_materials": ["acrylic"]}
+]

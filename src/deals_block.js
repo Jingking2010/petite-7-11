@@ -1,6 +1,4 @@
 const K="https://www.kasper.com/products/", A="https://alexevenings.com/products/", P="https://www.prettylittlething.com/product/";
-// LAST_SCAN: time of the most recent full scan (Europe/Zurich). Each piece may carry checked:"ISO time" from its own check.
-const LAST_SCAN="2026-12-16T13:05:00+01:00";
 const deals=[
  // KASPER — petite suiting (USD)
  {name:"Petite One Button Blazer, Compression Suiting (Bottle Teal)",brand:"Kasper",category:"Outerwear",sizes:["2P"],sale:41.99,orig:140,cur:"USD",style:"Workwear",wash:"Dry clean",material:"67% Viscose, 29% Nylon, 4% Elastane",url:K+"petite-size-one-button-blazer-compression-suiting-bottle-teal"},

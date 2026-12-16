@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""Build Petite 7-11 from src/. Writes index.html (public site, not indexed) and build/artifact.html (Claude version)."""
-import pathlib, subprocess, sys
+"""Rebuild the site from src/. Writes:
+  index.html        public website (GitHub Pages): not indexed, with privacy footer
+  dist/artifact.html  same page for the Claude artifact (no footer, no noindex)
+Then checks the script for syntax errors with node if available."""
+import pathlib, subprocess, shutil, re
 R = pathlib.Path(__file__).parent
-parts = ["head.html","body.html","deals_block.js","brands.js","more_brands.js","art.js","app.js","app2.js"]
-html = "".join((R/"src"/p).read_text(encoding="utf-8") for p in parts)
-(R/"build").mkdir(exist_ok=True)
-(R/"build"/"artifact.html").write_text(html, encoding="utf-8")
-site = html.replace("<head>", '<head>\n<meta name="robots" content="noindex, nofollow">', 1)
+ORDER = ["head.html", "body.html", "deals_block.js", "brands.js", "more_brands.js", "art.js", "app.js", "app2.js"]
+page = "".join((R / "src" / f).read_text(encoding="utf-8") for f in ORDER)
+(R / "dist").mkdir(exist_ok=True)
+(R / "dist" / "artifact.html").write_text(page, encoding="utf-8")
+site = page.replace("<head>", '<head>\n<meta name="robots" content="noindex, nofollow">', 1)
 site = site.replace("</body>", '<footer style="padding:28px 20px 40px;text-align:center;font-size:12px;color:#7d7268"><a href="privacy.html" style="color:inherit">Privacy and disclosure</a></footer>\n</body>', 1)
-(R/"index.html").write_text(site, encoding="utf-8")
-js = html.split("<script>",1)[1].rsplit("</script>",1)[0]
-(R/"build"/"check.js").write_text(js, encoding="utf-8")
-r = subprocess.run(["node","--check",str(R/"build"/"check.js")], capture_output=True, text=True)
-if r.returncode: print(r.stderr); sys.exit(1)
-print("Built index.html and build/artifact.html; script syntax OK")
+(R / "index.html").write_text(site, encoding="utf-8")
+m = re.search(r"<script>(.*)</script>", page, re.S)
+if m and shutil.which("node"):
+    p = R / "dist" / "check.js"; p.write_text(m.group(1), encoding="utf-8")
+    subprocess.run(["node", "--check", str(p)], check=True); p.unlink()
+print("built index.html and dist/artifact.html")
