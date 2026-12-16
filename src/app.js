@@ -165,7 +165,7 @@ chips('sizeFilters','size',['XXS','XS','S']);
 chips('catFilters','category',uniq('category'),v=>trm('cats',v));
 chips('washFilters','wash',['Machine wash','Hand wash','Dry clean','See label'],v=>trm('washes',v));
 chips('tierFilters','tier',['dp','lux','pre','high'],v=>v==='dp'?({en:'Luxury & premium',de:'Luxus & Premium',fr:'Luxe & premium',it:'Lusso & premium',zh:'奢侈与高端'})[PR.lang]||'Luxury & premium':trm('tiers',v));
-chips('brandFilters','brand',uniq('brand'));
+
 document.addEventListener('click',e=>{const b=e.target.closest('#shipFilters .chip');if(b){PR.country=b.dataset.v;PR.cur=COUNTRIES[PR.country]||PR.cur;showNoShip=false;refresh();return;}
   if(e.target.closest('#showNo')){showNoShip=true;render();}else if(e.target.closest('#hideNo')){showNoShip=false;render();}});
 chips('regionFilters','region',uniq('region'));
