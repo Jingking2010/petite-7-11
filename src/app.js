@@ -2,9 +2,9 @@ const $=id=>document.getElementById(id);
 
 // ===== LOCALE =====
 // Units per 1 CHF, approximate mid-December 2026 rates.
-const RATE={CHF:1,EUR:1.08,USD:1.18,GBP:0.92};
-const SYM={CHF:"CHF ",EUR:"€",USD:"$",GBP:"£"};
-const COUNTRIES={CH:"CHF",DE:"EUR",AT:"EUR",FR:"EUR",IT:"EUR",FI:"EUR",UK:"GBP",US:"USD"};
+const RATE={CHF:1,EUR:1.08,USD:1.18,GBP:0.92,CNY:7.97}; // CNY: from CNY/CHF 0.1255 (28 Nov 2026)
+const SYM={CHF:"CHF ",EUR:"€",USD:"$",GBP:"£",CNY:"¥"};
+const COUNTRIES={CH:"CHF",DE:"EUR",AT:"EUR",FR:"EUR",IT:"EUR",FI:"EUR",UK:"GBP",US:"USD",CN:"CNY"};
 const T={
 en:{name:"English",deliverTo:"Deliver to",currency:"Currency",language:"Language",eyebrow:"Curated petite markdowns",lede:"Seventy per cent off or more · under 110 · sizes XXS to S",pieces:"Pieces",brandsStat:"Brands",avgOff:"Avg. off",from:"From",tabDeals:"Deals",tabBrands:"Brand directory",search:"Search coats, silk, black tie…",filters:"Filters",allStyles:"All styles",all:"All",size:"Size",category:"Category",wash:"Wash method",brand:"Brand",region:"Region",shopCur:"Shop currency",sort:"Sort",sDisc:"Biggest discount",sAsc:"Price: low to high",sDesc:"Price: high to low",sBrand:"Brand A–Z",near:"Include near-misses (60–69%)",clear:"Clear all",allPieces:"All pieces",piece:"piece",piecesN:"pieces",empty:"Nothing matches just now — try loosening a filter.",save:"Save",fabric:"Fabric",care:"Care",shopAt:"Shop at",nearTag:"Near-miss",approx:"approx.",charged:"charged as",
 footDeals:"Sizes show the retailer's own labels (PS = petite small; 2P/4P/6P = US petite 2/4/6; UK 4–8 ≈ XXS–S). Material and wash method come from each retailer's listing; \"See label\" means the retailer doesn't state it; \"See product page\" means we read the piece from the shop's size-filtered sale list and haven't copied those details yet. Prices checked 15–16 December 2026; the 70% and under-110 rules apply in the shop's own currency.",
@@ -174,6 +174,15 @@ function stats(){const live=deals.filter(d=>!d.near);
 const LOC={en:"en-GB",de:"de-CH",fr:"fr-CH",it:"it-CH",zh:"zh-CN"};
 const FR={en:{checked:"Price checked",lastScan:"Last scan",left:"only {n} left",stale:"price may have changed"},de:{checked:"Preis geprüft",lastScan:"Letzter Scan",left:"nur noch {n}",stale:"Preis kann sich geändert haben"},fr:{checked:"Prix vérifié",lastScan:"Dernier scan",left:"plus que {n}",stale:"le prix a pu changer"},it:{checked:"Prezzo verificato",lastScan:"Ultima scansione",left:"solo {n} rimasti",stale:"il prezzo potrebbe essere cambiato"},zh:{checked:"价格核实于",lastScan:"最近扫描",left:"仅剩 {n} 件",stale:"价格可能已变动"}};
 const fr_=k=>(FR[PR.lang]||FR.en)[k];
+const CNTXT={en:{note:"Delivering to China: Zalando UK doesn't deliver outside the UK. For most other shops here, delivery to China isn't confirmed yet, so check at checkout or use a parcel forwarder. Import tax may be charged on arrival.",no:"No delivery to China"},
+de:{note:"Lieferung nach China: Zalando UK liefert nicht ausserhalb Grossbritanniens. Bei den meisten anderen Shops ist die Lieferung nach China noch nicht bestätigt; beim Bezahlen prüfen oder einen Paketweiterleiter nutzen. Bei der Ankunft können Einfuhrsteuern anfallen.",no:"Keine Lieferung nach China"},
+fr:{note:"Livraison en Chine : Zalando UK ne livre pas hors du Royaume-Uni. Pour la plupart des autres boutiques, la livraison en Chine n'est pas encore confirmée ; vérifiez au paiement ou utilisez un service de réexpédition. Des taxes d'importation peuvent s'appliquer à l'arrivée.",no:"Pas de livraison en Chine"},
+it:{note:"Spedizione in Cina: Zalando UK non spedisce fuori dal Regno Unito. Per la maggior parte degli altri negozi la spedizione in Cina non è ancora confermata: verifica al pagamento o usa un servizio di inoltro pacchi. All'arrivo possono essere applicate imposte di importazione.",no:"Nessuna spedizione in Cina"},
+zh:{note:"寄往中国：Zalando 英国站不向英国以外地区发货。其他大多数商店是否寄往中国尚未确认，请在结账时查看，或使用转运服务。到货时可能需缴纳进口税。",no:"不寄往中国"}};
+const PH={de:{"See product page":"Siehe Produktseite","Not stated on listing":"Nicht angegeben"},fr:{"See product page":"Voir la fiche produit","Not stated on listing":"Non indiqué"},it:{"See product page":"Vedi pagina prodotto","Not stated on listing":"Non indicato"},zh:{"See product page":"见商品页面","Not stated on listing":"未标注"}};
+const ph=s=>((PH[PR.lang]||{})[s])||s;
+const cn_=k=>(CNTXT[PR.lang]||CNTXT.en)[k];
+const NO_SHIP={CN:["Zalando"]};
 function dayDiff(iso){const a=new Date(iso),n=new Date();const d0=Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()),d1=Date.UTC(n.getFullYear(),n.getMonth(),n.getDate());return Math.round((d1-d0)/864e5);}
 function freshHTML(d){const s=d.checked?{from:d.checked,to:d.checked,time:true}:(SCANS[d.scan]||SCANS.a),loc=LOC[PR.lang]||"en-GB";
   const fD=x=>new Date(x).toLocaleDateString(loc,{day:"numeric",month:"short",timeZone:"Europe/Zurich"});
@@ -204,7 +213,8 @@ function render(){if($("lastScan"))$("lastScan").textContent=lastScanText();
   $("resTitle").textContent=F.style==='all'?tr('allPieces'):trm('styles',F.style);
   $("resCount").textContent=`${list.length} ${list.length===1?tr('piece'):tr('piecesN')}`;
   if(!list.length){$("grid").innerHTML=`<div class="empty">${tr('empty')}</div>`;return;}
-  $("grid").innerHTML=list.map(d=>{const pc=PANEL[d.style]||"#ff86b0";
+  const noShip=NO_SHIP[PR.country]||[];
+  $("grid").innerHTML=(PR.country==="CN"?`<div class="cnnote">${esc(cn_('note'))}</div>`:"")+list.map(d=>{const pc=PANEL[d.style]||"#ff86b0";
     const cv=d.cur!==PR.cur;
     return `<article class="card">
       <div class="pic" style="--c:${pc}">${art(d)}<span class="stk${d.near?' near':''}">−${d.discount}%</span><span class="cut">${d.cut==='regular'?tr('regularCut'):tr('petiteCut')}</span></div>
@@ -213,8 +223,8 @@ function render(){if($("lastScan"))$("lastScan").textContent=lastScanText();
         <div class="name">${esc(d.name)}</div>
         <div class="price"><span class="now">${cv?'≈':''}${shown(d.cur,d.sale)}</span><span class="was">${shown(d.cur,d.orig)}</span><span class="save">${tr('save')} ${cv?tr('approx')+' ':''}${shown(d.cur,d.orig-d.sale)}</span>${cv?`<span class="orig">${tr('charged')} ${money(d.cur,d.sale)}</span>`:''}</div>
         ${freshHTML(d)}
-        <div class="tags"><span class="tag">${esc(trm('styles',d.style))}</span><span class="tag">${esc(trm('cats',d.category))}</span>${d.sizes.map(z=>`<span class="tag size">${esc(z)}</span>`).join('')}${d.near?`<span class="tag">${tr('nearTag')}</span>`:''}</div>
-        <div class="facts"><div><i>${tr('fabric')}</i><span>${esc(d.material)}</span></div><div><i>${tr('care')}</i><span>${esc(trm('washes',d.wash))}</span></div></div>
+        <div class="tags"><span class="tag">${esc(trm('styles',d.style))}</span><span class="tag">${esc(trm('cats',d.category))}</span>${d.sizes.map(z=>`<span class="tag size">${esc(z)}</span>`).join('')}${d.near?`<span class="tag">${tr('nearTag')}</span>`:''}${noShip.includes(d.shop)?`<span class="tag noship">${esc(cn_('no'))}</span>`:''}</div>
+        <div class="facts"><div><i>${tr('fabric')}</i><span>${esc(ph(d.material))}</span></div><div><i>${tr('care')}</i><span>${esc(ph(trm('washes',d.wash)))}</span></div></div>
         <a class="cta" href="${esc(d.url)}" target="_blank" rel="noopener"><span>${tr('shopAt')} ${esc(d.shop)}</span><span>→</span></a>
       </div></article>`;}).join('');
 }

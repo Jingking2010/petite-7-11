@@ -646,3 +646,14 @@ const CN2={CL:"Chile",AU:"Australia",NZ:"New Zealand",KR:"South Korea",SG:"Singa
 // Terms read on 16 Dec 2026 from the stores' own sites
 {const g=BR.find(b=>b.n==="Globus");if(g)g.ch={sh:"Free over CHF 150 (cost below that not confirmed)",fr:"CHF 150",du:"Swiss shop, CHF prices",re:"Free returns, or return in a Globus store",src:"https://www.globus.ch/"};
 OTHER.UK=OTHER.UK||{};OTHER.UK["Liberty"]={sh:"Free UK delivery over £100",fr:"£100",du:"—",re:"Free; 30 days",src:"https://www.libertylondon.com/uk/information/delivery-and-returns.html"};}
+
+// Delivery to China, read 16 Dec 2026
+OTHER.CN=OTHER.CN||{};
+Object.assign(OTHER.CN,{
+"Selfridges":{sh:"China Express ¥275 per order (shown on product pages); Selfridges+ Global ¥750 a year",fr:"—",du:"Selfridges aims to show a fully delivered price at checkout",re:"Not confirmed",src:"https://www.selfridges.com/CN/en/info/dispatch-delivery/international-delivery/"},
+"Harvey Nichols":{sh:"Delivers to China; cost shown at checkout",fr:"—",du:"Import duties may apply on arrival",re:"Not confirmed",src:"https://www.harveynichols.com/hk/info/help/help"},
+"J.Crew":{sh:"Via ESW: express up to 9, standard up to 16 business days; price at checkout",fr:"—",du:"Guaranteed total at checkout, nothing extra on delivery",re:"Not confirmed",src:"https://www.jcrew.com/help/international-orders"},
+"Zalando":{sh:"No: zalando.co.uk does not ship outside the UK (reported by parcel forwarders)",fr:"—",du:"—",re:"—",src:"https://planetexpress.com/how-to/zalando/"},
+"Good American":{sh:"Ships to most regions via Global-E; China not confirmed",fr:"—",du:"Country-specific pricing via Global-E",re:"Not confirmed",src:"https://help.goodamerican.com/do-you-ship-internationally-454857"},
+"YOOX":{sh:"Not confirmed; YOOX Net-a-Porter closed its China operations in 2024",fr:"—",du:"—",re:"—",src:"https://www.worldfootwear.com/news/yoox-net-a-porter-to-exit-china/9903.html"}
+});
