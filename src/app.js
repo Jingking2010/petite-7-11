@@ -191,8 +191,29 @@ const ph=s=>((PH[PR.lang]||{})[s])||s;
 const cn_=k=>(CNTXT[PR.lang]||CNTXT.en)[k];
 const NO_SHIP={CN:["Zalando"]};
 // What is known about where each shop (as linked) delivers. yes = confirmed; only = delivers only to the listed countries.
-const SHIPS={"Zalando":{yes:["UK"],only:true},"Kasper":{yes:["US"]},"Alex Evenings":{yes:["US"]},"J.Crew Factory":{yes:["US"]},"Good American":{yes:["US"]},"PrettyLittleThing":{yes:["UK"]},"Phase Eight":{yes:["UK"]},"Oh Polly":{yes:["UK"]},"Reiss":{yes:["UK"]},"YOOX":{yes:["CH"]}};
-function shipState(d,c){const s=SHIPS[d.shop];if(!s)return"unk";if(s.yes.includes(c))return"yes";return s.only?"no":"unk";}
+// Delivery by shop, read from each shop's own delivery page or ship-to selector (16 Dec 2026).
+// y = delivers; n = does not; only = delivers solely to the y countries. Anything else = not confirmed.
+const ALL9=["CH","DE","AT","FR","IT","FI","UK","US","CN"];
+const DELIV={
+"Kasper":{y:["US"],only:1,src:"https://www.kasper.com/pages/shipping-information"},
+"Alex Evenings":{y:["US"],only:1,src:"https://alexevenings.com/policies/shipping-policy"},
+"J.Crew Factory":{y:["US"],only:1,src:"https://factory.jcrew.com/help/international-orders"},
+"PrettyLittleThing":{y:["UK"],only:1,src:"https://www.prettylittlething.com/delivery-information"},
+"Zalando":{y:["UK"],only:1,src:"https://www.zalando.co.uk/"},
+"Phase Eight":{y:ALL9,src:"https://www.phase-eight.com/"},
+"Oh Polly":{y:["CH","DE","AT","FR","IT","FI","UK","US"],src:"https://www.ohpolly.com/delivery/"},
+"Reiss":{y:["UK"],src:"https://help.reiss.com/"},
+"Good American":{y:["US"],src:"https://www.goodamerican.com/pages/international-info"},
+"YOOX":{y:["CH","US"],n:["CN"],src:"https://www.yoox.com/"},
+"Booztlet":{y:["CH","DE","AT","FI"],n:["FR","IT","UK","US","CN"],src:"https://www.booztlet.com/"},
+"MARÀVIC":{y:ALL9,src:"https://maravic-collection.com/policies/shipping-policy"},
+"PARIS/64":{y:ALL9,src:"https://paris64.com/en-eu"},
+"BIMANI":{y:["CH","UK","CN"],src:"https://bimani.com/en-int/policies/shipping-policy"},
+"Coosy":{y:["DE","AT","FR","IT","FI","US"],n:["CH","UK","CN"],src:"https://www.coosy.es/policies/shipping-policy"},
+"The IQ Collection":{y:["CH","DE","AT","FR","IT","FI","US","CN"],src:"https://theiqcollection.com/policies/shipping-policy"}
+};
+function delivState(name,c){const s=DELIV[name];if(!s)return"unk";if(s.y.includes(c))return"yes";if((s.n||[]).includes(c)||s.only)return"no";return"unk";}
+function shipState(d,c){return delivState(d.shop,c);}
 const SHT={en:{no:"Doesn't deliver to {c}",head:"Delivers to",yes:"Delivers to {c}",unk:"Delivery to {c} not confirmed",hidden:"{n} pieces hidden because the shop doesn't deliver to {c}.",show:"Show anyway",hide:"Hide them again"},
 de:{no:"Liefert nicht nach {c}",head:"Liefert nach",yes:"Liefert nach {c}",unk:"Lieferung nach {c} nicht bestätigt",hidden:"{n} Teile ausgeblendet, weil der Shop nicht nach {c} liefert.",show:"Trotzdem zeigen",hide:"Wieder ausblenden"},
 fr:{no:"Pas de livraison vers {c}",head:"Livraison vers",yes:"Livraison vers {c} : oui",unk:"Livraison vers {c} non confirmée",hidden:"{n} articles masqués : la boutique ne livre pas vers {c}.",show:"Afficher quand même",hide:"Masquer à nouveau"},

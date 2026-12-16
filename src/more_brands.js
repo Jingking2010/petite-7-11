@@ -681,3 +681,15 @@ Object.assign(OTHER.CN,{
 "Good American":{sh:"Ships to most regions via Global-E; China not confirmed",fr:"—",du:"Country-specific pricing via Global-E",re:"Not confirmed",src:"https://help.goodamerican.com/do-you-ship-internationally-454857"},
 "YOOX":{sh:"Not confirmed; YOOX Net-a-Porter closed its China operations in 2024",fr:"—",du:"—",re:"—",src:"https://www.worldfootwear.com/news/yoox-net-a-porter-to-exit-china/9903.html"}
 });
+
+// Spanish labels added 16 Dec 2026 at Jing's request; delivery from each shop's own shipping page
+BR.push(
+ {n:"Byan",c:"ES",r:"south",t:"pre",p:0,u:"https://byan.es/",ch:null},
+ {n:"The IQ Collection",c:"ES",r:"south",t:"high",p:0,u:"https://theiqcollection.com/",ch:{sh:"Europe rate €15, 3–5 working days",fr:"—",du:"Not confirmed",re:"Not confirmed",src:"https://theiqcollection.com/policies/shipping-policy"}},
+ {n:"PARIS/64",c:"ES",r:"south",t:"pre",p:0,u:"https://paris64.com/en-eu",ch:{sh:"Free worldwide delivery and returns",fr:"Free",du:"Included until 14 Jan 2027",re:"Free",src:"https://paris64.com/en-eu"}},
+ {n:"DIVLOS",c:"—",r:"west",t:"pre",p:0,u:"https://divlos.com/",ch:null},
+ {n:"MARÀVIC",c:"ES",r:"south",t:"pre",p:0,u:"https://maravic-collection.com/",ch:{sh:"Rest-of-world rate, about 10–15 working days",fr:"—",du:"Possible customs delays",re:"Not confirmed",src:"https://maravic-collection.com/policies/shipping-policy"}},
+ {n:"Sophie and Lucie",c:"ES",r:"south",t:"pre",p:0,u:"https://www.sophieandlucie.com/",ch:null},
+ {n:"Coosy",c:"ES",r:"south",t:"high",p:0,u:"https://www.coosy.es/",ch:{sh:"✕ Doesn't deliver to Switzerland",fr:"—",du:"—",re:"—",src:"https://www.coosy.es/policies/shipping-policy"}},
+ {n:"BIMANI",c:"ES",r:"south",t:"pre",p:0,u:"https://bimani.com/en-int",ch:{sh:"€20, 1–7 working days",fr:"—",du:"Not covered by BIMANI",re:"Not confirmed",src:"https://bimani.com/en-int/policies/shipping-policy"}}
+);

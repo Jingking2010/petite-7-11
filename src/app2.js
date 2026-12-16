@@ -8,8 +8,11 @@ $("reset").onclick=()=>{Object.keys(F).forEach(k=>F[k]='all');near=false;$("near
 const DF={region:"all",tier:"all",pet:false,checked:false,q:""};
 const REG=["nordic","south","west","east","us","ca","jp","cn","au","kr","sea","in","latam","mea"],TIERS=["lux","pre","high","ret"];
 const RCOL={nordic:'#9db4ff',south:'#ffb38a',west:'#ff86b0',east:'#c9b6ff',us:'#ffd43b',ca:'#ff8a8a',jp:'#fffaf6',cn:'#ff4f8b',au:'#7fd8be',kr:'#b5e3ff',sea:'#c7f08b',in:'#ffa94d',latam:'#ffd6e7',mea:'#e6c27a'};
+const fold=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const TIER_ORDER={lux:0,pre:1,high:2,ret:3};
-function termsFor(b){if(PR.country==="CH")return b.ch;return (OTHER[PR.country]||{})[b.n]||null;}
+function termsFor(b){const t=PR.country==="CH"?b.ch:(OTHER[PR.country]||{})[b.n];if(t)return t;
+  const st=delivState(b.n,PR.country);if(st==="unk")return null;const c=trm('countries',PR.country);
+  return {sh:(st==="yes"?"✓ ":"✕ ")+sh_(st,{c}),fr:"—",du:"—",re:"—",src:(DELIV[b.n]||{}).src};}
 function dirChips(){
   $("regionChips").innerHTML=['all',...REG].map(r=>`<button class="chip${DF.region===r?' on':''}" data-r="${r}">${esc(trm('regions',r))}</button>`).join('');
   $("tierChips").innerHTML=['all',...TIERS].map(t=>`<button class="chip${DF.tier===t?' on':''}" data-t2="${t}">${esc(trm('tiers',t))}</button>`).join('');}
@@ -24,7 +27,7 @@ function ticker(){const names=BR.filter(b=>b.t==='lux'||b.t==='pre').map(b=>b.n)
 function renderDir(){
   const cname=trm('countries',PR.country);
   $("dirLede").textContent=tr('dirLede').replace('{c}',cname);
-  const list=BR.filter(b=>(DF.region==='all'||b.r===DF.region)&&(DF.tier==='all'||b.t===DF.tier)&&(!DF.pet||b.p)&&(!DF.checked||termsFor(b))&&(!DF.q||(b.n+' '+trm('countries',b.c)).toLowerCase().includes(DF.q)));
+  const list=BR.filter(b=>(DF.region==='all'||b.r===DF.region)&&(DF.tier==='all'||b.t===DF.tier)&&(!DF.pet||b.p)&&(!DF.checked||termsFor(b))&&(!DF.q||fold(b.n+' '+trm('countries',b.c)).includes(fold(DF.q))));
   $("dCount").textContent=`${list.length} ${tr('brandsN')}`;
   $("dirList").innerHTML=REG.map(r=>{const L2=list.filter(b=>b.r===r).sort((a,b)=>TIER_ORDER[a.t]-TIER_ORDER[b.t]||a.n.localeCompare(b.n));
     if(!L2.length)return '';

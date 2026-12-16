@@ -1241,6 +1241,18 @@ Object.assign(OTHER.CN,{
 "YOOX":{sh:"Not confirmed; YOOX Net-a-Porter closed its China operations in 2024",fr:"—",du:"—",re:"—",src:"https://www.worldfootwear.com/news/yoox-net-a-porter-to-exit-china/9903.html"}
 });
 
+// Spanish labels added 16 Dec 2026 at Jing's request; delivery from each shop's own shipping page
+BR.push(
+ {n:"Byan",c:"ES",r:"south",t:"pre",p:0,u:"https://byan.es/",ch:null},
+ {n:"The IQ Collection",c:"ES",r:"south",t:"high",p:0,u:"https://theiqcollection.com/",ch:{sh:"Europe rate €15, 3–5 working days",fr:"—",du:"Not confirmed",re:"Not confirmed",src:"https://theiqcollection.com/policies/shipping-policy"}},
+ {n:"PARIS/64",c:"ES",r:"south",t:"pre",p:0,u:"https://paris64.com/en-eu",ch:{sh:"Free worldwide delivery and returns",fr:"Free",du:"Included until 14 Jan 2027",re:"Free",src:"https://paris64.com/en-eu"}},
+ {n:"DIVLOS",c:"—",r:"west",t:"pre",p:0,u:"https://divlos.com/",ch:null},
+ {n:"MARÀVIC",c:"ES",r:"south",t:"pre",p:0,u:"https://maravic-collection.com/",ch:{sh:"Rest-of-world rate, about 10–15 working days",fr:"—",du:"Possible customs delays",re:"Not confirmed",src:"https://maravic-collection.com/policies/shipping-policy"}},
+ {n:"Sophie and Lucie",c:"ES",r:"south",t:"pre",p:0,u:"https://www.sophieandlucie.com/",ch:null},
+ {n:"Coosy",c:"ES",r:"south",t:"high",p:0,u:"https://www.coosy.es/",ch:{sh:"✕ Doesn't deliver to Switzerland",fr:"—",du:"—",re:"—",src:"https://www.coosy.es/policies/shipping-policy"}},
+ {n:"BIMANI",c:"ES",r:"south",t:"pre",p:0,u:"https://bimani.com/en-int",ch:{sh:"€20, 1–7 working days",fr:"—",du:"Not covered by BIMANI",re:"Not confirmed",src:"https://bimani.com/en-int/policies/shipping-policy"}}
+);
+
 // ===== GARMENT ILLUSTRATIONS (shaded, coloured and cut by each listing's own description) =====
 let ARTN=0;
 const COLW=[["bottle teal","#1f5c5a"],["regal plum","#5b2a4c"],["ice blue","#c9dce6"],["sky blue","#9fc4e3"],["ice sage","#c3d1c0"],["buttercream","#f2e3ad"],["navy","#22304d"],["mocha","#7b5c4a"],["wine","#6c2333"],["black","#1f1d1d"],["white","#f5f2ec"],["cream","#efe5d1"],["ivory","#f1eadb"],["grey","#8f9195"],["gray","#8f9195"],["brown","#7a5236"],["bark","#6f5746"],["blue","#5f80b3"],["teal","#2b6b68"],["sage","#b7c6b1"],["plum","#5b2a4c"],["pink","#e3a9b5"],["red","#a8303a"],["green","#5d7a55"],["camel","#b88b5a"],["beige","#d8c6a8"],["linen","#d9ccb2"],["metallic","#a7b0ba"],["denim","#5a7397"]];
@@ -1542,8 +1554,29 @@ const ph=s=>((PH[PR.lang]||{})[s])||s;
 const cn_=k=>(CNTXT[PR.lang]||CNTXT.en)[k];
 const NO_SHIP={CN:["Zalando"]};
 // What is known about where each shop (as linked) delivers. yes = confirmed; only = delivers only to the listed countries.
-const SHIPS={"Zalando":{yes:["UK"],only:true},"Kasper":{yes:["US"]},"Alex Evenings":{yes:["US"]},"J.Crew Factory":{yes:["US"]},"Good American":{yes:["US"]},"PrettyLittleThing":{yes:["UK"]},"Phase Eight":{yes:["UK"]},"Oh Polly":{yes:["UK"]},"Reiss":{yes:["UK"]},"YOOX":{yes:["CH"]}};
-function shipState(d,c){const s=SHIPS[d.shop];if(!s)return"unk";if(s.yes.includes(c))return"yes";return s.only?"no":"unk";}
+// Delivery by shop, read from each shop's own delivery page or ship-to selector (16 Dec 2026).
+// y = delivers; n = does not; only = delivers solely to the y countries. Anything else = not confirmed.
+const ALL9=["CH","DE","AT","FR","IT","FI","UK","US","CN"];
+const DELIV={
+"Kasper":{y:["US"],only:1,src:"https://www.kasper.com/pages/shipping-information"},
+"Alex Evenings":{y:["US"],only:1,src:"https://alexevenings.com/policies/shipping-policy"},
+"J.Crew Factory":{y:["US"],only:1,src:"https://factory.jcrew.com/help/international-orders"},
+"PrettyLittleThing":{y:["UK"],only:1,src:"https://www.prettylittlething.com/delivery-information"},
+"Zalando":{y:["UK"],only:1,src:"https://www.zalando.co.uk/"},
+"Phase Eight":{y:ALL9,src:"https://www.phase-eight.com/"},
+"Oh Polly":{y:["CH","DE","AT","FR","IT","FI","UK","US"],src:"https://www.ohpolly.com/delivery/"},
+"Reiss":{y:["UK"],src:"https://help.reiss.com/"},
+"Good American":{y:["US"],src:"https://www.goodamerican.com/pages/international-info"},
+"YOOX":{y:["CH","US"],n:["CN"],src:"https://www.yoox.com/"},
+"Booztlet":{y:["CH","DE","AT","FI"],n:["FR","IT","UK","US","CN"],src:"https://www.booztlet.com/"},
+"MARÀVIC":{y:ALL9,src:"https://maravic-collection.com/policies/shipping-policy"},
+"PARIS/64":{y:ALL9,src:"https://paris64.com/en-eu"},
+"BIMANI":{y:["CH","UK","CN"],src:"https://bimani.com/en-int/policies/shipping-policy"},
+"Coosy":{y:["DE","AT","FR","IT","FI","US"],n:["CH","UK","CN"],src:"https://www.coosy.es/policies/shipping-policy"},
+"The IQ Collection":{y:["CH","DE","AT","FR","IT","FI","US","CN"],src:"https://theiqcollection.com/policies/shipping-policy"}
+};
+function delivState(name,c){const s=DELIV[name];if(!s)return"unk";if(s.y.includes(c))return"yes";if((s.n||[]).includes(c)||s.only)return"no";return"unk";}
+function shipState(d,c){return delivState(d.shop,c);}
 const SHT={en:{no:"Doesn't deliver to {c}",head:"Delivers to",yes:"Delivers to {c}",unk:"Delivery to {c} not confirmed",hidden:"{n} pieces hidden because the shop doesn't deliver to {c}.",show:"Show anyway",hide:"Hide them again"},
 de:{no:"Liefert nicht nach {c}",head:"Liefert nach",yes:"Liefert nach {c}",unk:"Lieferung nach {c} nicht bestätigt",hidden:"{n} Teile ausgeblendet, weil der Shop nicht nach {c} liefert.",show:"Trotzdem zeigen",hide:"Wieder ausblenden"},
 fr:{no:"Pas de livraison vers {c}",head:"Livraison vers",yes:"Livraison vers {c} : oui",unk:"Livraison vers {c} non confirmée",hidden:"{n} articles masqués : la boutique ne livre pas vers {c}.",show:"Afficher quand même",hide:"Masquer à nouveau"},
@@ -1617,8 +1650,11 @@ $("reset").onclick=()=>{Object.keys(F).forEach(k=>F[k]='all');near=false;$("near
 const DF={region:"all",tier:"all",pet:false,checked:false,q:""};
 const REG=["nordic","south","west","east","us","ca","jp","cn","au","kr","sea","in","latam","mea"],TIERS=["lux","pre","high","ret"];
 const RCOL={nordic:'#9db4ff',south:'#ffb38a',west:'#ff86b0',east:'#c9b6ff',us:'#ffd43b',ca:'#ff8a8a',jp:'#fffaf6',cn:'#ff4f8b',au:'#7fd8be',kr:'#b5e3ff',sea:'#c7f08b',in:'#ffa94d',latam:'#ffd6e7',mea:'#e6c27a'};
+const fold=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const TIER_ORDER={lux:0,pre:1,high:2,ret:3};
-function termsFor(b){if(PR.country==="CH")return b.ch;return (OTHER[PR.country]||{})[b.n]||null;}
+function termsFor(b){const t=PR.country==="CH"?b.ch:(OTHER[PR.country]||{})[b.n];if(t)return t;
+  const st=delivState(b.n,PR.country);if(st==="unk")return null;const c=trm('countries',PR.country);
+  return {sh:(st==="yes"?"✓ ":"✕ ")+sh_(st,{c}),fr:"—",du:"—",re:"—",src:(DELIV[b.n]||{}).src};}
 function dirChips(){
   $("regionChips").innerHTML=['all',...REG].map(r=>`<button class="chip${DF.region===r?' on':''}" data-r="${r}">${esc(trm('regions',r))}</button>`).join('');
   $("tierChips").innerHTML=['all',...TIERS].map(t=>`<button class="chip${DF.tier===t?' on':''}" data-t2="${t}">${esc(trm('tiers',t))}</button>`).join('');}
@@ -1633,7 +1669,7 @@ function ticker(){const names=BR.filter(b=>b.t==='lux'||b.t==='pre').map(b=>b.n)
 function renderDir(){
   const cname=trm('countries',PR.country);
   $("dirLede").textContent=tr('dirLede').replace('{c}',cname);
-  const list=BR.filter(b=>(DF.region==='all'||b.r===DF.region)&&(DF.tier==='all'||b.t===DF.tier)&&(!DF.pet||b.p)&&(!DF.checked||termsFor(b))&&(!DF.q||(b.n+' '+trm('countries',b.c)).toLowerCase().includes(DF.q)));
+  const list=BR.filter(b=>(DF.region==='all'||b.r===DF.region)&&(DF.tier==='all'||b.t===DF.tier)&&(!DF.pet||b.p)&&(!DF.checked||termsFor(b))&&(!DF.q||fold(b.n+' '+trm('countries',b.c)).includes(fold(DF.q))));
   $("dCount").textContent=`${list.length} ${tr('brandsN')}`;
   $("dirList").innerHTML=REG.map(r=>{const L2=list.filter(b=>b.r===r).sort((a,b)=>TIER_ORDER[a.t]-TIER_ORDER[b.t]||a.n.localeCompare(b.n));
     if(!L2.length)return '';
