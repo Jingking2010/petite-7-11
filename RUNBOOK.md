@@ -25,6 +25,7 @@ A piece qualifies only if ALL hold, read from the shop's own page today:
    Keep the mix varied and prefer quality: favour luxury and premium labels (tier lux/pre in the directory) over fast fashion when choosing among qualifying pieces. Keep the mix varied: at most about 8 new pieces from any one brand per run.
 3. Never invent prices, sizes, stock counts, materials or terms. Never bypass CAPTCHAs, bot checks, sign-ins or paywalls; never use proxies or mirrors; skip a shop that blocks normal browsing and note it.
 4. Do not copy shop photos into the site.
+   When a shop's own delivery page confirms which countries it delivers to (or that it delivers only to its home country), update `SHIPS` in `src/app.js` for that shop. The site hides pieces from shops marked as not delivering to the visitor's chosen country.
 5. `python3 build.py` (must print "built"), then commit and push to `main`.
 6. Republish the artifact: get its current version, then publish `dist/artifact.html` as `index.html` with that base version.
 7. Report: pieces removed, updated, added (by shop), shops that blocked access, and the new total.
