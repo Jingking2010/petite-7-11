@@ -1,7 +1,14 @@
 
 // ===== MORE BRANDS (added 16 Dec 2026; delivery terms not checked yet) =====
 // Compact rows: name|country|region|tier|petite(1/0)
-const MORE=`N.O.W. Andrea Rosati Cashmere|IT|south|pre|0
+const MORE=`MOS MOSH|DK|nordic|pre|0
+by Ti Mo|NO|nordic|pre|0
+French Connection|UK|west|high|0
+Rosemunde|DK|nordic|pre|0
+Stella Nova|DK|nordic|pre|0
+Bruuns Bazaar|DK|nordic|pre|0
+Ines de la Fressange Paris|FR|west|pre|0
+N.O.W. Andrea Rosati Cashmere|IT|south|pre|0
 Karl Lagerfeld|FR|west|pre|0
 Manila Grace|IT|south|pre|0
 Soyaconcept|DK|nordic|high|0
