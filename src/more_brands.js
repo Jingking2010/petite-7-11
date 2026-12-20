@@ -17,6 +17,14 @@ Lee Jeans|US|us|high|0
 Culture|DK|nordic|high|0
 2NDDAY|DK|nordic|pre|0
 Calvin Klein Jeans|US|us|pre|0
+Norma Kamali|US|us|pre|0
+Bolongaro Trevor|UK|west|high|0
+8 by YOOX|IT|south|high|0
+Spiewak|US|us|high|0
+La DoubleJ|IT|south|lux|0
+Armani Exchange|IT|south|high|0
+House of Holland|UK|west|high|0
+Quiksilver|US|us|high|0
 Copenhagen Muse|DK|nordic|high|0
 HUGO BLUE|DE|west|pre|0
 Girlfriend Collective|US|us|high|0
