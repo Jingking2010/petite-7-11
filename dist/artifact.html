@@ -1940,6 +1940,7 @@ const DELIV={
 "PARIS/64":{y:ALL9,src:"https://paris64.com/en-eu"},
 "BIMANI":{y:["CH","DE","AT","FR","IT","UK","US","CN"],src:"https://bimani.com/en-int/pages/condiciones-de-envio-1"},
 "Coosy":{y:["DE","AT","FR","IT","FI","US"],n:["CH","UK","CN"],src:"https://www.coosy.es/policies/shipping-policy"},
+"Byan":{y:ALL9,src:"https://byan.es/pages/pagina-faq"},
 "The IQ Collection":{y:["CH","DE","AT","FR","IT","FI","US","CN"],n:["UK"],src:"https://theiqcollection.com/en-us/policies/terms-of-service"}
 };
 function delivState(name,c){const s=DELIV[name];if(!s)return"unk";if(s.y.includes(c))return"yes";if((s.n||[]).includes(c)||s.only)return"no";return"unk";}
